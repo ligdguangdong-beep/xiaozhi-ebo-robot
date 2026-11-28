@@ -2,6 +2,15 @@
 
 ## 硬件与兼容
 
+**Q：硬件在哪里买？**
+A：实测使用的 ESP32-S3N16R8 / 1.54 寸屏小智 AI 套件（约 ¥71.9）：
+[淘宝购买链接](https://item.taobao.com/item.htm?id=920737683178)。
+选型要点：芯片 ESP32-S3N16R8（16MB Flash + 8MB PSRAM），板型对应固件 `zhengchen-1.54tft-wifi`。
+
+**Q：EBO 的 MCP 凭证从哪里拿？**
+A：在 **EBO Max 配套 App** 里：**首页 → 编程 → MCP 接口**，页面会显示 MCP URL 和 Token，
+填入 `deploy/data/.mcp_server_settings.json`。Token 是私人凭证，不要公开。
+
 **Q：什么板子能用？**
 A：实测 ESP32-S3N16R8 + 1.54 寸 ST7789 屏（板型 `zhengchen-1.54tft-wifi`）。
 其他板型的官方 v2.5.2 固件理论上也可，但要选对板型；无屏幕板型也能跑，只是没有表情显示。

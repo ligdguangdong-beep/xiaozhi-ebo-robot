@@ -24,6 +24,26 @@ EBO Max 有自己的 App 和语音，但如果你想用一个**独立、可定�
 - 机器人：EBO Max，需要有自己的 MCP 访问凭证（见下文）
 - 技术栈：WebSocket + MCP Streamable HTTP + Function Calling + 云端 ASR/LLM/TTS
 
+### 硬件购买
+
+实测使用的 ESP32-S3N16R8 / 1.54 寸屏小智 AI 套件（约 ¥71.9）：
+
+[淘宝购买链接](https://item.taobao.com/item.htm?id=920737683178)
+
+> 也可自行搜索「小智 AI ESP32-S3 1.54 寸屏」购买同类套件。
+> 关键点：芯片是 **ESP32-S3N16R8**（16MB Flash + 8MB PSRAM），板型对应固件 `zhengchen-1.54tft-wifi`。
+
+### 如何获取 EBO MCP 接口凭证
+
+在 **EBO Max 机器人配套 App** 中：
+
+```
+App 首页 → 编程 → MCP 接口
+```
+
+该页面会显示你的 MCP 服务地址（URL）和访问 Token，把它们填进
+`deploy/data/.mcp_server_settings.json`。详见 `docs/04-EBO-MCP工具清单.md`。
+
 ---
 
 ## 效果
@@ -51,9 +71,10 @@ xiaozhi-ebo-robot/
 │   ├── 01-架构与原理.md            链路是怎么打通的
 │   ├── 02-后端部署.md              Docker 部署自建语音后端
 │   ├── 03-固件烧录与配网.md        ESP32 烧录 + OTA 配网（含坑）
-│   ├── 04-EBO-MCP工具清单.md       15 个工具的参数说明
+│   ├── 04-EBO-MCP工具清单.md       15 个工具的完整参数与枚举（实测）
 │   ├── 05-提示词与体验优化.md      解决双语音叠加、ASR 慢、EBO 识别错误
-│   └── 06-FAQ.md                  常见问题
+│   ├── 06-FAQ.md                  常见问题
+│   └── 07-提示词模板-照着做.md     小白专用：复制粘贴就能跑
 ├── deploy/
 │   ├── docker-compose.yml
 │   └── data/
@@ -62,6 +83,7 @@ xiaozhi-ebo-robot/
 │       └── agent-base-prompt.txt         精简提示词模板
 ├── scripts/
 │   ├── verify_ebo_mcp.py           验证 EBO MCP 连通性（纯标准库）
+│   ├── verify_llm.py               验证大模型 Function Calling
 │   └── 生成NVS配置.py              生成含 OTA 地址的 NVS 分区
 └── firmware/
     └── README.md                   固件来源与说明
@@ -71,13 +93,15 @@ xiaozhi-ebo-robot/
 
 ## 快速开始（概览）
 
-详细步骤见 `docs/`，这里先给个整体顺序：
+**新手请直接从 `docs/07-提示词模板-照着做.md` 开始**，那里是复制粘贴式的完整流程。
+这里只给整体顺序：
 
-1. **准备 EBO MCP 凭证**：从你的 EBO 设备/服务商处获取 MCP URL 与 Bearer Token
-2. **部署语音后端**：`deploy/` 下 `docker compose up -d`，填好两份配置模板
-3. **烧录固件**：ESP32-S3 烧录官方 v2.5.2 合并固件
-4. **配网指向自建后端**：通过 NVS 写入 OTA 地址，设备自动连上后端
-5. **验证说话**：「让 EBO 拍张照片」
+1. **准备硬件**：购买上方的 ESP32-S3 小智板套件
+2. **获取 EBO MCP 凭证**：EBO Max App → 首页 → 编程 → MCP 接口，记下 URL 和 Token
+3. **部署语音后端**：`deploy/` 下 `docker compose up -d`，填好两份配置模板（含提示词）
+4. **烧录固件**：ESP32-S3 烧录官方 v2.5.2 合并固件
+5. **配网指向自建后端**：通过 NVS 写入 OTA 地址，设备自动连上后端
+6. **验证说话**：「让 EBO 拍张照片」
 
 > ⚠️ **重要**：设备连的是 **OTA 地址**（`http://<你的电脑IP>:8003/xiaozhi/ota/`），
 > 不是 WebSocket 地址。WebSocket 地址由后端在 OTA 响应里自动下发。
