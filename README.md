@@ -11,9 +11,11 @@
 
 ## 演示视频
 
-<video src="https://raw.githubusercontent.com/ligdguangdong-beep/xiaozhi-ebo-robot/main/assets/demo.mp4" controls width="100%"></video>
+![演示效果预览（循环动图）](assets/demo-preview.gif)
 
-[如果视频无法播放，点这里下载观看](assets/demo.mp4) · 51 秒，展示对小智板说话后 EBO Max 实际执行动作。
+[▶ 打开完整视频（51 秒，含声音，MP4 6MB）](assets/demo.mp4) · 展示对小智板说话后 EBO Max 实际执行动作。
+
+> 动图为无声预览；完整视频含语音与机器人执行过程。
 
 ---
 
@@ -80,7 +82,8 @@ xiaozhi-ebo-robot/
 ├── README.md                      本文件（中文）
 ├── README-EN.md                   English version
 ├── assets/
-│   └── demo.mp4                   演示视频（H.264，网页可直接播放）
+│   ├── demo.mp4                   完整演示视频（H.264，51 秒，含声音）
+│   └── demo-preview.gif           README 内嵌的循环预览动图
 ├── docs/
 │   ├── 01-架构与原理.md            链路是怎么打通的
 │   ├── 02-后端部署.md              Docker 部署自建语音后端

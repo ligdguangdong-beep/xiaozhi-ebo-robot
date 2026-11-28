@@ -12,9 +12,11 @@
 
 ## Demo video
 
-<video src="https://raw.githubusercontent.com/ligdguangdong-beep/xiaozhi-ebo-robot/main/assets/demo.mp4" controls width="100%"></video>
+![Demo preview (looping GIF)](assets/demo-preview.gif)
 
-[If the video does not play, download it here](assets/demo.mp4) · 51 seconds, showing real voice commands driving the EBO Max robot.
+[▶ Open the full video (51 s, with audio, 6 MB MP4)](assets/demo.mp4) · Real voice commands driving the EBO Max robot.
+
+> The GIF is a silent preview; the full MP4 includes the spoken commands and the robot's actions.
 
 ---
 
@@ -86,7 +88,8 @@ xiaozhi-ebo-robot/
 ├── README.md                       Chinese version (this project's primary README)
 ├── README-EN.md                    English version
 ├── assets/
-│   └── demo.mp4                    Demo video (H.264, plays in browsers)
+│   ├── demo.mp4                    Full demo video (H.264, 51 s, with audio)
+│   └── demo-preview.gif           Looping preview embedded in the READMEs
 ├── docs/
 │   ├── 01-架构与原理.md             How the chain works
 │   ├── 02-后端部署.md              Docker deployment of the voice backend
