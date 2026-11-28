@@ -3,7 +3,17 @@
 > 把一块几十块钱的 ESP32-S3 语音板，变成 EBO Max 移动机器人的中文语音遥控器。
 > 说一句「让 EBO 去客厅」，小智板听懂后通过 MCP 接口直接指挥机器人执行。
 
+**语言 / Language：** 中文 | [English](README-EN.md)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+---
+
+## 演示视频
+
+<video src="https://raw.githubusercontent.com/ligdguangdong-beep/xiaozhi-ebo-robot/main/assets/demo.mp4" controls width="100%"></video>
+
+[如果视频无法播放，点这里下载观看](assets/demo.mp4) · 51 秒，展示对小智板说话后 EBO Max 实际执行动作。
 
 ---
 
@@ -32,6 +42,7 @@ EBO Max 有自己的 App 和语音，但如果你想用一个**独立、可定�
 
 > 也可自行搜索「小智 AI ESP32-S3 1.54 寸屏」购买同类套件。
 > 关键点：芯片是 **ESP32-S3N16R8**（16MB Flash + 8MB PSRAM），板型对应固件 `zhengchen-1.54tft-wifi`。
+> 海外用户可搜索 `ESP32-S3 N16R8 1.54 inch TFT XiaoZhi AI dev board` 购买同类开发板。
 
 ### 如何获取 EBO MCP 接口凭证
 
@@ -66,7 +77,10 @@ App 首页 → 编程 → MCP 接口
 
 ```
 xiaozhi-ebo-robot/
-├── README.md                      本文件
+├── README.md                      本文件（中文）
+├── README-EN.md                   English version
+├── assets/
+│   └── demo.mp4                   演示视频（H.264，网页可直接播放）
 ├── docs/
 │   ├── 01-架构与原理.md            链路是怎么打通的
 │   ├── 02-后端部署.md              Docker 部署自建语音后端
@@ -75,7 +89,9 @@ xiaozhi-ebo-robot/
 │   ├── 05-提示词与体验优化.md      解决双语音叠加、ASR 慢、EBO 识别错误
 │   ├── 06-FAQ.md                  常见问题
 │   ├── 07-提示词模板-照着做.md     后端配置里的提示词（人设/热词模板）
-│   └── 08-给AI-Agent的一键提示词.md  ★ 小白入口：粘给 WorkBuddy/Codex 自动搞定
+│   ├── 08-给AI-Agent的一键提示词.md  ★ 小白入口：粘给 WorkBuddy/Codex 自动搞定
+│   └── en/
+│       └── 08-One-Prompt-for-AI-Agents.md  ★ 英文版 Agent 一键提示词
 ├── deploy/
 │   ├── docker-compose.yml
 │   └── data/
@@ -89,6 +105,9 @@ xiaozhi-ebo-robot/
 └── firmware/
     └── README.md                   固件来源与说明
 ```
+
+> 注：`docs/` 下的详细文档目前以中文为主，英文用户可用浏览器自动翻译阅读；
+> `docs/en/08-One-Prompt-for-AI-Agents.md` 是完整英文版的一键提示词，可直接复制使用。
 
 ---
 
@@ -122,6 +141,7 @@ xiaozhi-ebo-robot/
 - 本仓库**不含任何真实密钥**。所有 Token / API Key 均为占位符。
 - `deploy/data/` 下的真实配置文件 `.config.yaml` 和 `.mcp_server_settings.json` 已被 `.gitignore` 排除，请**不要**提交。
 - 如果你在别处分享配置，务必先删除 Authorization 和 api_key 字段。
+- Token 等同于机器人控制权，不要发给陌生人，也不要粘贴到公开聊天/截图里。
 - 本项目为个人实践，**与 EBO 官方、小智官方无关联**。
 
 ---
@@ -132,6 +152,7 @@ xiaozhi-ebo-robot/
 - 后端默认跑在一台常开的电脑上；电脑关机后整套语音控制不可用（可迁移到 NAS / 云服务器）
 - RTSP 视频回传到小智屏幕尚未实现，当前只做语音控制
 - 语音识别依赖云端 API，需要联网
+- 界面语言为中文；英文用户可使用一键提示词让 Agent 全程用英文引导
 
 ---
 
