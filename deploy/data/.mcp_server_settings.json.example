@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ebo-robot-mcp": {
+      "url": "https://ebox.enabotserver.com/api/v1/mcp",
+      "transport": "streamable-http",
+      "headers": {
+        "Authorization": "Bearer <在此填入你的 EBO MCP Token>"
+      }
+    }
+  }
+}

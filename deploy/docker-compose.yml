@@ -1,0 +1,23 @@
+services:
+  xiaozhi-server:
+    # 也可用 docker pull 官方源：ghcr.io/xinnan-tech/xiaozhi-esp32-server:server_latest
+    image: ghcr.nju.edu.cn/xinnan-tech/xiaozhi-esp32-server:server_latest
+    container_name: xiaozhi-ebo-server
+    restart: unless-stopped
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      - TZ=Asia/Shanghai
+    ports:
+      # WebSocket：小智设备连这里
+      - "8000:8000"
+      # HTTP：OTA 下发 + 视觉接口
+      - "8003:8003"
+    volumes:
+      # 放置 .config.yaml / .mcp_server_settings.json / agent-base-prompt.txt
+      - ./data:/opt/xiaozhi-esp32-server/data
+
+      # 可选：本地 ASR 模型权重（若用云端 ASR 可删掉这两行）
+      # 下载方式见 docs/02-后端部署.md
+      # - ../xiaozhi-esp32-server/main/xiaozhi-server/models/SenseVoiceSmall/model.pt:/opt/xiaozhi-esp32-server/models/SenseVoiceSmall/model.pt:ro
+      # - ../xiaozhi-esp32-server/main/xiaozhi-server/models/snakers4_silero-vad:/opt/xiaozhi-esp32-server/models/snakers4_silero-vad:ro

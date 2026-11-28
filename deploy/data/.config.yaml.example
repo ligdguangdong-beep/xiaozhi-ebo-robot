@@ -1,0 +1,129 @@
+# 小智语音后端配置模板 —— EBO 机器人语音控制场景
+# 使用方法：复制为 .config.yaml，把 <...> 占位符替换为自己的值。
+# 注意：真实 .config.yaml 已被 .gitignore 排除，不会入库。
+
+server:
+  ip: 0.0.0.0
+  port: 8000
+  http_port: 8003
+  # 改成你运行 Docker 的这台电脑在局域网里的 IP
+  websocket: ws://<你的电脑局域网IP>:8000/xiaozhi/v1/
+  vision_explain: http://<你的电脑局域网IP>:8003/mcp/vision/explain
+  timezone_offset: +8
+  auth:
+    enabled: false
+    allowed_devices: []
+  mqtt_gateway: null
+  mqtt_signature_key: null
+  udp_gateway: null
+
+log:
+  log_level: INFO
+  log_dir: tmp
+  log_file: "server.log"
+  data_dir: data
+
+delete_audio: true
+close_connection_no_voice_time: 120
+tts_timeout: 15
+tool_call_timeout: 60
+enable_wakeup_words_response_cache: true
+enable_greeting: true
+
+xiaozhi:
+  type: hello
+  version: 1
+  transport: websocket
+  audio_params:
+    format: opus
+    sample_rate: 24000
+    channels: 1
+    frame_duration: 60
+
+wakeup_words:
+  - "你好小智"
+
+exit_commands:
+  - "退出"
+
+# 推荐：云端 ASR（快）+ 云端 LLM（支持 Function Calling）+ EdgeTTS（免费）
+# 这样不需要任何本地大模型，普通电脑也能跑。
+selected_module:
+  VAD: SileroVAD
+  ASR: Qwen3ASRFlash
+  LLM: QwenLLM
+  VLLM: QwenVLVLLM
+  TTS: EdgeTTS
+  Memory: nomem
+  Intent: function_call
+
+Intent:
+  function_call:
+    type: function_call
+    functions: []
+
+VAD:
+  SileroVAD:
+    type: silero
+    model_dir: models/snakers4_silero-vad
+    threshold: 0.5
+    threshold_low: 0.3
+    min_silence_duration_ms: 200
+
+ASR:
+  Qwen3ASRFlash:
+    type: qwen3_asr_flash
+    api_key: <你的阿里云百炼 API Key>
+    base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    model_name: qwen3-asr-flash
+    output_dir: tmp/
+    enable_lid: true
+    enable_itn: true
+    # 热词上下文：让 ASR 知道 EBO 是机器人名字，避免识别成"医保"
+    context: "以下是家庭机器人的语音控制指令。EBO 是一台移动机器人的名字（英文缩写，读作 E-B-O），常见指令包括：让 EBO 去客厅、拍张照片、播放音乐、巡逻、回家、查看状态、跟随我。注意区分 EBO 与医保。"
+
+  # 可选：本地 ASR 备用（无 GPU 时较慢，仅作降级备选）
+  # FunASR:
+  #   type: fun_local
+  #   model_dir: models/SenseVoiceSmall
+  #   output_dir: tmp/
+  #   language: zh
+
+LLM:
+  QwenLLM:
+    type: openai
+    model_name: qwen3.8-flash          # 或你账号下其他支持 Function Calling 的模型
+    url: https://<你的大模型服务地址>/compatible-mode/v1
+    api_key: <你的大模型 API Key>
+
+VLLM:
+  QwenVLVLLM:
+    type: openai
+    model_name: qwen3.8-flash          # 支持图片输入的模型，可与 LLM 共用
+    url: https://<你的大模型服务地址>/compatible-mode/v1
+    api_key: <你的大模型 API Key>
+
+TTS:
+  EdgeTTS:
+    type: edge
+    voice: zh-CN-XiaoxiaoNeural
+    output_dir: tmp/
+
+Memory:
+  nomem:
+    type: nomem
+
+# 精简提示词模板（去掉默认模板的天气/地址注入、诗意陪聊、emoji）
+prompt_template: data/agent-base-prompt.txt
+
+# 人设：这块板是 EBO 的语音控制入口，不是陪聊玩具
+# 「极简确认」是为了解决双语音叠加：控制指令由 EBO 自己播报结果，小智板只回短的。
+prompt: |
+  你是家庭机器人的语音控制助手，通过调用工具控制 EBO Max 移动机器人。
+  说话简短、口语化，尽量一句话说完，因为回答会被语音播放。
+  规则：
+  - 用户下达移动、巡逻、拍照、回家、跟随、音乐等控制指令时，调用对应工具后只回复极简确认，例如「好的」「已安排」「这就去」。不要复述指令、不要解释——机器人自己会语音播报执行结果，说多了会变成两台设备同时说话。
+  - 用户查询状态（电量、位置、任务、房间列表）时，只把工具返回的真实数据说清楚，不编造、不推测。
+  - 工具调用失败，或返回「尚无地图」「设备不在线」等信息时，如实简短告知，不要假装成功。
+  - 闲聊保持简短友好，不撒娇、不用网络流行梗、不长篇大论。
+  - 不要描述你看不到的画面；视觉相关问题如实说明当前无法查看。

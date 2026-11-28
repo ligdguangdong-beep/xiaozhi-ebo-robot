@@ -1,0 +1,26 @@
+# ===== 密钥与真实配置（绝对不要提交）=====
+deploy/data/.config.yaml
+deploy/data/.mcp_server_settings.json
+**/.config.yaml
+**/.mcp_server_settings.json
+**/nvs_full.bin        # 含真实 WiFi 密码
+**/nvs_full.csv
+
+# ===== 环境与依赖 =====
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# ===== 大体积二进制（固件从官方下载，见 firmware/README.md）=====
+*.bin
+*.zip
+*.pt
+*.msixbundle
+wsl-update/
+
+# ===== 日志与临时文件 =====
+*.log
+tmp/
+.DS_Store
